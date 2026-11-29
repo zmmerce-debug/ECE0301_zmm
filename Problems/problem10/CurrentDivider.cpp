@@ -34,15 +34,15 @@ void CurrentDivider::update_node_voltage(){
     bool zero = false;
     for(int i = 0; i <num_res; i++){
         double r = get_component_value(i + 1);
-    if (r == 0)
-    {
-      zero = true; // a 0 ohm resistor shorts the node to ground
+        if (r == 0)
+        {
+            zero = true; // a 0 ohm resistor shorts the node to ground
+        }
+        else
+        {
+            conductance += 1.0 / r;
+        }
     }
-    else
-    {
-      conductance += 1.0 / r;
-    }
-
     double v;
     if (zero)
     {
@@ -55,8 +55,7 @@ void CurrentDivider::update_node_voltage(){
     set_node_voltage(1, v);
 }
 
-int CurrentDivider::get_num_resistors() const
-{
+int CurrentDivider::get_num_resistors() const{
   return num_res;
 }
 
