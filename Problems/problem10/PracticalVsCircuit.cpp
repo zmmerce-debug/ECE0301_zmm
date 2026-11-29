@@ -38,9 +38,6 @@ bool PracticalVsCircuit::maximum_power_transfer(double rl)
   double vs = VoltageDivider::get_source_voltage();
   double rs = get_resistance(0);
   double pmax = (vs * vs) / (4 * rs);
-  if(get_load_power() == pmax){
-    return true;
-  }else{
-    return false;
-  }
+  //use a threshhold for better testing/if else didnt work
+  return std::fabs(get_load_power() - pmax) <= 1e-9;
 }
