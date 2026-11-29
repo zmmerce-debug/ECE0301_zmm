@@ -7,6 +7,7 @@ class PracticalVsCircuit : public VoltageDivider
 {
 private:
   // TODO: little to no here, only add private ones when necessary
+  
 public:
   PracticalVsCircuit(double vs, double rs, double rl);
   virtual double get_source_voltage() const override;
