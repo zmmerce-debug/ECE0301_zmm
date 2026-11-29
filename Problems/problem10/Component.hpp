@@ -9,9 +9,8 @@ private:
   Node *nodeAptr;
   Node *nodeBptr;
   double value;
-  int num_res;
-  void update_node_voltage();
   
+
 public:
   Component(Node *A, Node *B);
 
