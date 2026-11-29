@@ -54,7 +54,7 @@ void VoltageDivider::update_node_voltages(){
     double vnode = vs;
     for(int k = 1; k<num_res; k++){
         vnode -= current * get_component_value(k);
-        set_component_value(k+1, vnode);
+        set_node_voltage(k+1, vnode);
     }
 }
 

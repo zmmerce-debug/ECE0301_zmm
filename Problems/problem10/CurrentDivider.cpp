@@ -3,7 +3,7 @@
 
 #include <stdexcept>
 
-CurrentDivider::CurrentDivider(double v, double res[], int n) : Network(n+1, n+1), num_res(n){
+CurrentDivider::CurrentDivider(double v, double res[], int n) : Network(2, n+1), num_res(n){
     if(n < 1){
         throw std::invalid_argument("Need at least one resistor");
     }
